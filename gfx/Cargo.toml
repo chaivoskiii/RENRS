@@ -1,0 +1,26 @@
+[package]
+name = "renrs-gfx"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.76"
+license = "MIT"
+readme = "README.md"
+description = "Frontend gráfico (ventana) para el motor renrs"
+
+[[bin]]
+name = "renrs-gfx"
+path = "src/main.rs"
+
+[dependencies]
+renrs = { path = ".." }
+macroquad = { version = "0.4", default-features = false }
+# macroquad only reads PNG and TGA; JPG and WebP are decoded with `image`.
+image = { version = "0.24", default-features = false, features = ["png", "jpeg", "webp"] }
+
+[features]
+# Audio (OGG/WAV). On Linux it needs the ALSA headers to compile (libasound2-dev).
+audio = ["macroquad/audio"]
+
+# This crate is its own root: so the core (`renrs`) does not know it exists
+# and its `cargo build` / `Cargo.lock` still have no external dependencies.
+[workspace]
